@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý Bác sĩ - Thymeleaf</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .avatar { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+        .form-section { background: #f9f9f9; padding: 15px; margin: 20px 0; border: 1px solid #ccc; }
+        input { margin-right: 10px; margin-bottom: 10px; padding: 5px; }
+    </style>
+</head>
+<body>
+
+<h2 th:text="${clinicName}">Hệ thống Quản lý Bác sĩ</h2>
+
+<div>
+    <h3>Tìm kiếm</h3>
+    <form th:action="@{/doctors}" method="get">
+        <input type="text" name="phone" placeholder="Nhập số điện thoại cần tìm...">
+        <button type="submit">Tìm</button>
+        <a th:href="@{/doctors}"><button type="button">Reset</button></a>
+    </form>
+</div>
+
+<div class="form-section">
+    <h3>Thêm Bác Sĩ Mới</h3>
+    <form th:action="@{/doctors/add}" th:object="${newDoctor}" method="post">
+        <input type="text" th:field="*{id}" placeholder="Mã BS" required>
+        <input type="text" th:field="*{name}" placeholder="Họ Tên" required>
+        <input type="text" th:field="*{specialty}" placeholder="Chuyên khoa" required>
+        <input type="number" th:field="*{experienceYears}" placeholder="Số năm kinh nghiệm" required>
+        <input type="text" th:field="*{phone}" placeholder="Số điện thoại" required>
+        <input type="text" th:field="*{address}" placeholder="Địa chỉ" required>
+        <button type="submit">Thêm Mới</button>
+    </form>
+</div>
+
+<table>
+    <thead>
+    <tr>
+        <th>Ảnh</th><th>Mã BS</th><th>Tên</th><th>Chuyên khoa</th>
+        <th>Kinh nghiệm</th><th>SĐT</th><th>Địa chỉ</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="doc : ${doctors}">
+        <td><img th:src="@{${doc.avatarUrl}}" class="avatar" alt="avatar" onerror="this.src='/med-manager/images/default-avatar.jpg'"></td>
+        <td th:text="${doc.id}">Mã</td>
+        <td th:text="${doc.name}">Tên</td>
+        <td th:text="${doc.specialty}">Chuyên khoa</td>
+        <td th:text="${doc.experienceYears} + ' năm'">Kinh nghiệm</td>
+        <td th:text="${doc.phone}">SĐT</td>
+        <td th:text="${doc.address}">Địa chỉ</td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(doctors)}">
+        <td colspan="7" style="text-align: center;">Không tìm thấy bác sĩ nào!</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
